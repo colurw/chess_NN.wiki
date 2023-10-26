@@ -60,42 +60,51 @@ improvements would almost certainly result in a significant boost in performance
 
 ## What's Under The Hood
 
-_0_chess_tools.py  Contains functions shared by the other python files, when 
+### _0_chess_tools.py  
+Contains functions shared by the other python files, when 
 converting between various data formats, checking for illegal moves, displaying the
 game state, or comparing move predictions to Stockfish ground truths.
 
-_1_parser.py  Reads chess puzzles written in Forsyth-Edwards notation from 
+### _1_parser.py  
+Reads chess puzzles written in Forsyth-Edwards notation from 
 Lichess.com's puzzle database.  Data is cleaned and parsed according to puzzle-type.  
 Black-to-play games converted into white-to-play for consistency during training.
 
-_2_encoder.py  Takes the parsed FENs and converts them into one-hot tensors.  The 
+### _2_encoder.py  
+Takes the parsed FENs and converts them into one-hot tensors.  The 
 one-hot tensors are an array with 64 rows (each represents a square on the chess 
 board) and 13 columns (each represents a possible piece that can occupy a square).  
 These are a sparse data format, containing mostly zeroes. 
 Applying the first move from the Lichess data creates the x_data, then applying 
 the second move creates the y_data
 
-_3_data_viewer.py  When given a one-hot tensor, creates .png image of the chess 
+### _3_data_viewer.py  
+When given a one-hot tensor, creates .png image of the chess 
 board.  Used to check the training data is as expected / free of errors.
 
-_4_trainer.py  Creates training, validation, and testing datasets containing one-
+### _4_trainer.py  
+Creates training, validation, and testing datasets containing one-
 hot tensors.  Initialises a neural network, trains it, assesses its ability to find
 the best move, then saves the model.  Plots the training history in order to help
 diagnose over-training or an under-powered network.
 
-_5_solver.py  Picks random puzzles from the testing dataset, and compares the 
+### _5_solver.py  
+Picks random puzzles from the testing dataset, and compares the 
 neural network's prediction of the solution against the ground truth solution from 
 the database.  Four puzzle-solution-prediction triplets are converted to a graphic 
 and saved as a .png file.  These can be found in the /results/ folder.
 
-_6_solver_ensemble.py  Several neural networks are given the same chess board.  The 
+### _6_solver_ensemble.py  
+Several neural networks are given the same chess board.  The 
 predicted solutions are combined according to the decision criteria to produce an 
 output that is substantially more accurate than any single neural network is able 
 to produce.
 
-_7_ensemble_graph_maker.py  Visualises the improvements made when increasing the
+### _7_ensemble_graph_maker.py  
+Visualises the improvements made when increasing the
 number of neural networks in the ensemble.  An example can be found at /training 
 graphs/general/GS ensemble graph.png
 
-m2_.. .py  Does the same things as the above files, but only considers a subset of
+### m2_.. .py  
+Does the same things as the above files, but only considers a subset of
 the Lichess database: 'Mate In Two' puzzles.
