@@ -5,7 +5,7 @@ frontend, playable in a browser, by virtue of Python's Django web framework.  Wh
 given a board state, it attempts to predict what the best move would be, as according 
 to the Stockfish chess engine, and then plays that move.
 
-Stockfish is the dominant chess engine, capable of beating the best human player
+Stockfish is the dominant chess engine, capable of beating _the_ best human player
 98% of the time.  It does this by searching through the exponentially-expanding tree
 of possible moves, for as many future turns as it can.  Typically users try to reduce
 its abilities by limiting the time allowed for this search, or making it occasionally
@@ -94,22 +94,35 @@ neural network's prediction of the solution against the ground truth solution fr
 the database.  Four _puzzle-solution-prediction_ triplets are converted into a graphic 
 and saved as a .png file.  These can be found in the /results/ folder.
 
+![image](https://github.com/colurw/chess_NN/assets/66322644/6fe6e368-3d26-414a-b4c0-a2235b706bf2)
+
 ### _6_solver_ensemble.py  
 Several neural networks are presented with the same board state.  The 
 predicted solutions are combined according to decision criteria to produce an 
 output that is substantially more accurate than any single neural network is capable 
-of producing.
+of producing, analogous to classic wisdom-of-the-crowds quantity estimation findings.
 
 ### _7_ensemble_graph_maker.py  
 Visualises the performance gains made by increasing the
-number of neural networks in the ensemble.  An example can be found at /training 
-graphs/general/GS ensemble graph.png
+number of neural networks in the ensemble:
 
-### Django Web Framework
-Creates an IP connection to the browser over the Localhost.  When _views.py_ is called by _urls.py_ it returns data that 
-populates the index.html template with the current board image and relevant messages.  User inputs in the browser are sent back to views.py 
-as POST requests, converted into tensors, then passed to _ensemble_solver(),_ which returns a tensor representing the move to be played in response.  This tensor is converted by _chess_tools.py_ into an image of the current chess board, and then into a 64-bit string, which can be sent as an argument of HttpResponse().
+General Solver - Ensemble Results | Mate In One - Ensemble Results
+:-------------------------:|:-------------------------:
+![image](https://github.com/colurw/chess_NN/assets/66322644/a8d73813-49a5-42b6-93f0-e1c9a1715ff1)  |  ![image](https://github.com/colurw/chess_NN/assets/66322644/0d6b8c08-e593-4aaa-992f-24eb778094cf)
 
-### m2_... ... .py  
+### django web framework
+Creates an IP connection to the browser over the Localhost.  When Views.py is called by Urls.py it returns data that 
+populates the Index.html template with the current board image and relevant messages.  Form data from the browser are sent back to views.py 
+as POST get requests, converted into tensors, then passed to Ensemble_solver(), which returns a tensor representing the move to be played in response.  This tensor is converted by Local_chess_tools.py into an image of the next board state, and then into a 64-bit string, which can be sent as an argument of HttpRequest() back to Index.html
+As the training data does not include early-game board states, the user must initially select from one of three fully-developed opening options.  This
+also avoids having to implement a castling feature - moves of which were also excluded from the training dataset to allow less-complex functions when encoding raw training data.
+
+![image](https://github.com/colurw/chess_NN/assets/66322644/406db599-4278-43e3-878f-2533f8eade15)
+
+
+### m2_[filename].py  
 Does the same things as the above files, but only considers a subset of
-the Lichess database: the 'Mate In Two' puzzles.  Chess_NN is surprisingly good at solving these, considering it has to predict a sequence of three moves correctly - an amount of moves that prevents any reasonably-implementable error/illegal move checking routines.  This is likely due to the smaller (and less varied) dataset being able to be more comprehensively modelled by neural networks constrained by local hardware resources.
+the Lichess database - the 'Mate In Two' puzzles.  Chess_NN is surprisingly good at solving these, considering it has to predict a sequence of three moves correctly - an amount of moves that prevents any reasonably-implementable error/illegal move checking routines.  This performance is likely achieved by the smaller (and less varied) dataset being able to be more comprehensively modelled, by a neural network limited to local hardware resources.
+
+Puzzle  -  Solution  -  Predicted Solution:
+![image](https://github.com/colurw/chess_NN/assets/66322644/18e816d6-794d-43f7-a302-04bee02c7056)
