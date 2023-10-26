@@ -11,10 +11,10 @@ of possible moves, for as many future turns as it can.  Typically users try to r
 its abilities by limiting the time allowed for this search, or making it occasionally
 play non-optimum moves.
 
-When tested on previously unseen board-states, Chess_NN currently predicts Stockfish's 
-optimum move for 40% of boards, and does so roughly 1000x faster.  However, it is also
-unable to predict any move 30% of the time, so resorts to making a random legal move.
-In the remaining 30% of cases, it plays a legal move of indeterminate quality.
+When tested on previously unseen board-states from the testing dataset, Chess_NN currently predicts Stockfish's 
+optimum move for 47% of boards, and does so roughly 1000x faster.  However, it is also
+unable to predict any move 24% of the time, so resorts to making a random legal move.
+In the remaining 19% of cases, it plays a legal move of indeterminate quality.
 
 ## How A Neural Network Learns Chess
 
