@@ -18,7 +18,7 @@ In the remaining 19% of cases, it plays a legal move of indeterminate quality.
 
 ## How A Neural Network Learns Chess
 
-"Everything in chess is pattern recognition" - Intl.Master Robert Ris
+"Everything in chess is pattern recognition" - _I.M. Robert Ris_
 
 The training data for the neural network is taken from Lichess.com's puzzles database,
 which contains 1.2 million mid-game and end-game board states taken from human games,
@@ -29,10 +29,10 @@ a fair chance of winning.
 
 The neural network is based on the Keras Functional API, which allows the user to 
 buildmore complex networks with non-standard topologies.  The ChessNN input layer 
-accepts a 64 x 13 one-hot array (64 squares than can be filled with one of 6 black, 
-6 white, or no pieces) and the output is multiple (64) multi-class classifiers (the 13 
-piece options are presented as a probability vector to a soft-max function).  
-
+accepts a 64x13 one-hot array (64 squares than can be filled with one of 6 black, 
+6 white, or no pieces) and the output is 64 multi-class classifiers.  Each classifer
+is represented by a soft-max layer that receives a single 13-feature probability vector.
+  
 Testing showed that wide and shallow networks performed better (and trained faster) 
 than deeper networks with a similar number of neurons, and that injecting a low level 
 of noise into the input layer improved it ability to generalise, at the expense of 
@@ -63,7 +63,7 @@ improvements would almost certainly result in a significant boost in performance
 ### _0_chess_tools.py  
 Contains functions shared by the other python files, when 
 converting between various data formats, checking for illegal moves, displaying the
-game state, or comparing move predictions to Stockfish ground truths.
+game state, or comparing predicted moves to Stockfish ground truth moves.
 
 ### _1_parser.py  
 Reads chess puzzles written in Forsyth-Edwards notation from 
@@ -83,28 +83,33 @@ When given a one-hot tensor, creates .png image of the chess
 board.  Used to check the training data is as expected / free of errors.
 
 ### _4_trainer.py  
-Creates training, validation, and testing datasets containing one-
-hot tensors.  Initialises a neural network, trains it, assesses its ability to find
-the best move, then saves the model.  Plots the training history in order to help
+Creates training, validation, and testing datasets containing x,y pairs of one-
+hot tensors that represent puzzle board states.  Initialises a neural network, trains it, assesses its ability to find
+the best move, and saves the model.  Plots the training history in order to help
 diagnose over-training or an under-powered network.
 
 ### _5_solver.py  
-Picks random puzzles from the testing dataset, and compares the 
+Picks random puzzles from the testing dataset, then compares the 
 neural network's prediction of the solution against the ground truth solution from 
-the database.  Four puzzle-solution-prediction triplets are converted to a graphic 
+the database.  Four _puzzle-solution-prediction_ triplets are converted into a graphic 
 and saved as a .png file.  These can be found in the /results/ folder.
 
 ### _6_solver_ensemble.py  
-Several neural networks are given the same chess board.  The 
-predicted solutions are combined according to the decision criteria to produce an 
-output that is substantially more accurate than any single neural network is able 
-to produce.
+Several neural networks are presented with the same board state.  The 
+predicted solutions are combined according to decision criteria to produce an 
+output that is substantially more accurate than any single neural network is capable 
+of producing.
 
 ### _7_ensemble_graph_maker.py  
-Visualises the improvements made when increasing the
+Visualises the performance gains made by increasing the
 number of neural networks in the ensemble.  An example can be found at /training 
 graphs/general/GS ensemble graph.png
 
-### m2_.. .py  
+### Django Web Framework
+Creates an IP connection to the browser over the Localhost.  When _views.py_ is called by _urls.py_ it returns data that 
+populates the index.html template with the current board image and relevant messages.  User inputs in the browser are sent back to views.py 
+as POST requests, converted into tensors, then passed to _ensemble_solver(),_ which returns a tensor representing the move to be played in response.  This tensor is converted by _chess_tools.py_ into an image of the current chess board, and then into a 64-bit string, which can be sent as an argument of HttpResponse().
+
+### m2_... ... .py  
 Does the same things as the above files, but only considers a subset of
-the Lichess database: 'Mate In Two' puzzles.
+the Lichess database: the 'Mate In Two' puzzles.  Chess_NN is surprisingly good at solving these, considering it has to predict a sequence of three moves correctly - an amount of moves that prevents any reasonably-implementable error/illegal move checking routines.  This is likely due to the smaller (and less varied) dataset being able to be more comprehensively modelled by neural networks constrained by local hardware resources.
