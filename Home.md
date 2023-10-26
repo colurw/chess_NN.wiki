@@ -111,14 +111,13 @@ General Solver - Ensemble Results | Mate In One - Ensemble Results
 ![image](https://github.com/colurw/chess_NN/assets/66322644/a8d73813-49a5-42b6-93f0-e1c9a1715ff1)  |  ![image](https://github.com/colurw/chess_NN/assets/66322644/0d6b8c08-e593-4aaa-992f-24eb778094cf)
 
 ### django web framework
+<img src="https://github.com/colurw/chess_NN/assets/66322644/b3d419ff-06b9-4444-85ba-99531d4db79c" align="left" width="300px"/>
 Creates an IP connection to the browser over the Localhost.  When Views.py is called by Urls.py it returns data that 
 populates the Index.html template with the current board image and relevant messages.  Form data from the browser are sent back to views.py 
 as POST get requests, converted into tensors, then passed to Ensemble_solver(), which returns a tensor representing the move to be played in response.  This tensor is converted by Local_chess_tools.py into an image of the next board state, and then into a 64-bit string, which can be sent as an argument of HttpRequest() back to Index.html
 As the training data does not include early-game board states, the user must initially select from one of three fully-developed opening options.  This
 also avoids having to implement a castling feature - moves of which were also excluded from the training dataset to allow less-complex functions when encoding raw training data.
-
-![image](https://github.com/colurw/chess_NN/assets/66322644/406db599-4278-43e3-878f-2533f8eade15)
-
+<br clear="left"/>
 
 ### m2_[filename].py  
 Does the same things as the above files, but only considers a subset of
